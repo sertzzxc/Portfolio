@@ -13,4 +13,1266 @@
 
 
 
-  
+
+  <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Technical Skills | YH Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="./style.css" rel="stylesheet">
+  <style>
+    .card {
+      width: 100%;
+      max-width: 600px;
+      /* Limit card width */
+      border-radius: 12px;
+      /* Rounded corners */
+    }
+
+    .card-body {
+      text-align: center;
+      padding: 30px;
+    }
+
+
+
+    /* Card Animation */
+    .card-body.show {
+      max-height: 500px;
+    }
+
+    #welcomeMessage {
+      opacity: 0;
+      transform: translateY(-20px);
+      animation: fadeIn 1s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      opacity: 0;
+      transform: translateX(-30px);
+      animation: slideIn 0.8s ease forwards;
+      background-color: #000;
+      /* Black card background */
+      border: 1px solid #fff;
+      /* White border */
+      color: black;
+      /* White text */
+    }
+
+    @keyframes slideIn {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+
+    #about {
+      padding-top: 100px;
+      box-sizing: border-box;
+    }
+
+    html {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Optional: Body background */
+    body {
+      background-color: #000;
+      /* Black background */
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+
+
+    @keyframes blink {
+      to {
+        visibility: hidden;
+      }
+    }
+
+    .skills-tree-page {
+      min-height: 100vh;
+      padding: 9rem 1.25rem 5rem;
+      
+    }
+
+    .skills-tree-heading {
+      max-width: 850px;
+      margin: 0 auto 2rem;
+      text-align: center;
+    }
+
+    .skills-intro {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+
+    .skills-intro-photo {
+      width: 120px;
+      height: 120px;
+      flex: 0 0 auto;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 28%;
+      box-shadow: 0 0 28px rgba(255, 255, 255, 0.12);
+    }
+
+    .skills-tree-eyebrow {
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .skills-tree-heading h1 {
+      margin: 0.75rem 0;
+      font-size: clamp(2.25rem, 5vw, 3rem);
+      font-weight: 700;
+    }
+
+    .skills-tree-heading p:last-child {
+      color: #b8c0cc;
+      line-height: 1.7;
+    }
+
+    .skills-tree {
+      max-width: 1080px;
+      margin: 0 auto;
+      animation: skillsTreeSlideIn 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    @keyframes skillsTreeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tree-root {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding-bottom: 2rem;
+    }
+
+    .tree-root::after {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      height: 2rem;
+      border-left: 1px solid rgba(255, 255, 255, 0.4);
+      content: "";
+    }
+
+    .tree-root-button {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      background: #101722;
+      color: #fff;
+      text-align: left;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .tree-root-button:hover {
+      transform: translateY(-2px);
+      border-color: #fff;
+    }
+
+    .tree-root-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 12px;
+      background: #fff;
+      color: #101722;
+      font-weight: 600;
+    }
+
+    .tree-root-label,
+    .tree-root-hint {
+      display: block;
+    }
+
+    .tree-root-label {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .tree-root-hint {
+      margin-top: 0.2rem;
+      color: #aab4c2;
+      font-size: 0.78rem;
+    }
+
+    .skill-tree-content[hidden],
+    .skill-branches[hidden],
+    .branch-skills[hidden] {
+      display: none;
+    }
+
+    .skill-tree-content,
+    .projects-section {
+      max-height: 2400px;
+      overflow: hidden;
+      opacity: 1;
+      transform: translateY(0);
+      transition: max-height 1s ease, opacity 0.65s ease, transform 0.75s ease;
+    }
+
+    .skill-tree-content.is-collapsed,
+    .projects-section.is-collapsed {
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-12px);
+      pointer-events: none;
+    }
+
+    .skill-branches {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      padding-top: 2rem;
+    }
+
+    .skill-branches::before {
+      position: absolute;
+      top: 0;
+      right: 12.5%;
+      left: 12.5%;
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      content: "";
+    }
+
+    .skill-branch {
+      position: relative;
+      align-self: start;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 14px;
+      background: rgba(18, 21, 27, 0.94);
+    }
+
+    .skill-branch::before {
+      position: absolute;
+      top: -2rem;
+      left: 50%;
+      height: 2rem;
+      border-left: 1px solid rgba(255, 255, 255, 0.3);
+      content: "";
+    }
+
+    .branch-toggle {
+      display: flex;
+      width: 100%;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem;
+      border: 0;
+      border-radius: 14px;
+      background: transparent;
+      color: #fff;
+      text-align: left;
+    }
+
+    .branch-toggle:hover,
+    .branch-toggle:focus-visible {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .branch-title {
+      display: block;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .branch-count {
+      display: block;
+      margin-top: 0.25rem;
+      color: #aab4c2;
+      font-size: 0.75rem;
+    }
+
+    .branch-chevron {
+      color: #fff;
+      transition: transform 0.2s ease;
+    }
+
+    .branch-toggle[aria-expanded="true"] .branch-chevron {
+      transform: rotate(180deg);
+    }
+
+    .branch-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0 1rem 1rem;
+    }
+
+    .skill-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.7rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      background: #1b2029;
+      color: #e7edf5;
+      font-size: 0.875rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .skill-logo {
+      display: inline-grid;
+      width: 1.15rem;
+      height: 1.15rem;
+      flex: 0 0 auto;
+      place-items: center;
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    i.skill-logo {
+      font-size: 1.05rem;
+    }
+
+    .skill-node:hover .skill-logo,
+    .skill-node[aria-pressed="true"] .skill-logo {
+      color: #101722;
+      filter: grayscale(1) brightness(0.35);
+    }
+
+    .skill-node:hover,
+    .skill-node[aria-pressed="true"] {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.92);
+      color: #101722;
+    }
+
+    .skill-detail {
+      min-height: 112px;
+      margin-top: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 14px;
+      background: rgba(18, 21, 27, 0.78);
+    }
+
+    .skill-detail h2 {
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .skill-detail p {
+      margin: 0;
+      color: #b8c0cc;
+      line-height: 1.6;
+    }
+
+    .skill-filter-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .clear-skill-filters {
+      flex: 0 0 auto;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      background: transparent;
+      color: #fff;
+      font: inherit;
+      font-size: 0.85rem;
+    }
+
+    .clear-skill-filters:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .projects-section {
+      max-width: 1080px;
+      margin: 3rem auto 0;
+      animation: skillsTreeSlideIn 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+    }
+
+    .projects-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .projects-heading h2 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    .projects-heading p {
+      margin: 0;
+      color: #aab4c2;
+      font-size: 0.9rem;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .project-card {
+      display: block;
+      width: 100%;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 14px;
+      background: rgba(18, 21, 27, 0.94);
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 260ms ease, transform 260ms ease;
+      color: inherit;
+      text-decoration: none;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .project-card:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .project-dialog {
+      width: min(920px, calc(100% - 2rem));
+      max-height: min(90vh, 900px);
+      padding: 0;
+      overflow: auto;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      background: #101216;
+      color: #fff;
+    }
+
+    .project-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(5px);
+    }
+
+    .project-dialog[open] {
+      animation: projectDialogEnter 280ms ease both;
+    }
+
+    @keyframes projectDialogEnter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .project-dialog-header {
+      position: sticky;
+      z-index: 1;
+      top: 0;
+      display: flex;
+      justify-content: flex-end;
+      padding: 0.75rem;
+      background: linear-gradient(#101216 75%, transparent);
+    }
+
+    .project-dialog-close {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      background: #20232a;
+      color: #fff;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .project-dialog-close:hover {
+      background: #fff;
+      color: #101216;
+    }
+
+    .project-dialog-content {
+      padding: 0 2rem 2rem;
+    }
+
+    .project-dialog-category {
+      margin: 0 0 0.6rem;
+      color: #aab4c2;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .project-dialog-title {
+      margin: 0;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .project-dialog-summary {
+      margin: 0.85rem 0 1.5rem;
+      color: #c2c7d0;
+      line-height: 1.7;
+    }
+
+    .project-dialog-image {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      background: #08090b;
+      object-fit: contain;
+    }
+
+    .project-dialog-image-placeholder {
+      display: grid;
+      min-height: 220px;
+      place-items: center;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      background: #08090b;
+      color: #aab4c2;
+    }
+
+    .project-dialog-caption {
+      margin: 0.5rem 0 0;
+      color: #8d96a3;
+      font-size: 0.8rem;
+    }
+
+    .project-dialog-details {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(200px, 0.8fr);
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+    }
+
+    .project-dialog-details h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .project-dialog-details p {
+      margin: 0;
+      color: #c2c7d0;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    .project-dialog-skills {
+      align-self: start;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .project-dialog-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .project-dialog-tag {
+      padding: 0.3rem 0.55rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      color: #e7eaf0;
+      font-size: 0.78rem;
+    }
+
+    .project-card.is-entering,
+    .project-card.is-leaving {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .project-card[hidden] {
+      display: none;
+    }
+
+    .project-image-placeholder {
+      display: flex;
+      min-height: 175px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent 55%),
+        #101722;
+      color: #b8c0cc;
+      text-align: center;
+    }
+
+    .project-image {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: center;
+      background: #101722;
+    }
+
+    .project-image-icon {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .project-image-placeholder span,
+    .project-image-placeholder code {
+      display: block;
+    }
+
+    .project-image-placeholder code {
+      color: #aab4c2;
+      font-size: 0.72rem;
+      overflow-wrap: anywhere;
+    }
+
+    .project-card-body {
+      padding: 1rem;
+    }
+
+    .project-card-body h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .project-card-body p {
+      margin: 0;
+      color: #b8c0cc;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1rem;
+    }
+
+    .project-tag {
+      padding: 0.25rem 0.55rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      color: #e7edf5;
+      font-size: 0.72rem;
+    }
+
+    .projects-empty {
+      margin: 1rem 0 0;
+      padding: 1rem;
+      border: 1px dashed rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      color: #b8c0cc;
+      text-align: center;
+    }
+
+    .projects-empty[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .skill-branches {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .skill-branches::before,
+      .skill-branch::before {
+        display: none;
+      }
+
+      .tree-root::after {
+        height: 1rem;
+      }
+
+      .skill-branches {
+        padding-top: 1rem;
+      }
+    }
+
+    @media (max-width: 575px) {
+      .skills-tree-page {
+        padding: 8rem 1rem 3rem;
+      }
+
+      .skill-branches {
+        grid-template-columns: 1fr;
+      }
+
+      .tree-root-button {
+        width: 100%;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-heading,
+      .skill-filter-status {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .project-dialog-content {
+        padding: 0 1rem 1.25rem;
+      }
+
+      .project-dialog-details {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .skills-tree,
+      .projects-section {
+        animation: none;
+      }
+
+      .tree-root-button,
+      .branch-chevron,
+      .skill-node,
+      .project-card,
+      .skill-tree-content,
+      .projects-section {
+        transition: none;
+      }
+    }
+
+    .speech-card {
+      position: relative;
+      max-width: 600px;
+      padding: 1rem 1.5rem;
+      text-align: left;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      background: #101722;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      color: #b8c0cc;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 575px) {
+      .skills-intro {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .skills-intro-photo {
+        width: 96px;
+        height: 96px;
+      }
+
+      .speech-card {
+        padding: 0.9rem 1.1rem;
+        text-align: center;
+      }
+    }
+
+    .speech-card p {
+      margin-bottom: 0;
+    }
+
+    .speech-card::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      width: 16px;
+      height: 16px;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      background: #101722;
+      transform: translateX(-50%) rotate(45deg);
+    }
+  </style>
+  <link href="./theme.css" rel="stylesheet">
+  <script src="./theme.js"></script>
+</head>
+
+<body class="index-page">
+  <nav id="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top py-1">
+    <div class="container-fluid">
+      <!-- Brand -->
+      <a class="navbar-brand fw-bold text-primary fs-4" href="./index.html#main">SYH19</a>
+
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode"
+        title="Switch to light mode" aria-pressed="false">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+        </svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path>
+        </svg>
+      </button>
+
+      <!-- Toggle for mobile -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Nav Links -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link text-white mx-2" href="./index.html#main"><span style="color: #a7d8f0; font-weight: bold;">01. </span>Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white mx-2" href="./projects.html"><span style="color: #a7d8f0; font-weight: bold;">02. </span>My Projects</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white mx-2" href="./sports.html"><span style="color: #a7d8f0; font-weight: bold;">03. </span>Co-Curricular Activities</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white mx-2" href="./sports.html"><span style="color: #a7d8f0; font-weight: bold;">04. </span>My Achievements</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white mx-2" href="./index.html#internship"><span style="color: #d8bfff; font-weight: bold;">Internship</span></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="skills-tree-page">
+    <header class="skills-tree-heading">
+      <p class="skills-tree-eyebrow">
+          <span class="text-white-50">[See Yong Hong]'s</span>
+      </p>      
+      <h1>Technical Skill Sets</h1>
+      <div class="skills-intro">
+        <img class="skills-intro-photo" src="./img/aboutMe.jpeg" alt="See Yong Hong">
+        <div class="speech-card">
+          <p>
+            "I've always enjoyed turning ideas into something meaningful.
+            <br>
+            Here's a look at the tools, technologies, and skills I've
+            picked up over the years."
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <section class="skills-tree" aria-label="Interactive technical skills tree">
+      <div class="tree-root">
+        <button class="tree-root-button" id="tree-toggle" type="button" aria-expanded="true"
+          aria-controls="skill-tree-content projects-section">
+          <span class="tree-root-icon" aria-hidden="true">YH</span>
+          <span>
+            <span class="tree-root-label">Technical Skills</span>
+            <span class="tree-root-hint">Select to show or hide all branches</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="skill-tree-content" id="skill-tree-content">
+        <div class="skill-branches" id="skill-branches">
+          <section class="skill-branch" aria-labelledby="branch-frontend-title">
+            <button class="branch-toggle" id="branch-frontend-title" type="button" aria-expanded="true"
+              aria-controls="skills-frontend">
+              <span><span class="branch-title">Web Development</span><span class="branch-count">7 skills</span></span>
+              <span class="branch-chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="branch-skills" id="skills-frontend">
+              <button class="skill-node" type="button" data-skill="HTML"
+                data-detail="Building structured, semantic pages as part of web development projects."><i class="skill-logo devicon-html5-plain" aria-hidden="true"></i>HTML</button>
+              <button class="skill-node" type="button" data-skill="CSS"
+                data-detail="Styling web interfaces and creating responsive layouts."><i class="skill-logo devicon-css3-plain" aria-hidden="true"></i>CSS</button>
+              <button class="skill-node" type="button" data-skill="JavaScript"
+                data-detail="Adding interactive behavior to web pages and applications."><i class="skill-logo devicon-javascript-plain" aria-hidden="true"></i>JavaScript</button>
+              <button class="skill-node" type="button" data-skill="Responsive design"
+                data-detail="Designing layouts that adapt to different screen sizes and devices."><span class="skill-logo" aria-hidden="true">R</span>Responsive design</button>
+              <button class="skill-node" type="button" data-skill="MySQL"
+                data-detail="Database experience gained through full-stack and academic projects."><i class="skill-logo devicon-mysql-plain" aria-hidden="true"></i>MySQL</button>
+              <button class="skill-node" type="button" data-skill="Prisma"
+                data-detail="Worked with Prisma as part of database-backed application projects."><i class="skill-logo devicon-prisma-original" aria-hidden="true"></i>Prisma</button>
+              <button class="skill-node" type="button" data-skill="UI/UX design"
+                data-detail="Designed intuitive interfaces for multi-page and full-stack applications."><span class="skill-logo" aria-hidden="true">UX</span>UI/UX design</button>
+            </div>
+          </section>
+
+          <section class="skill-branch" aria-labelledby="branch-programming-title">
+            <button class="branch-toggle" id="branch-programming-title" type="button" aria-expanded="true"
+              aria-controls="skills-programming">
+              <span><span class="branch-title">Programming</span><span class="branch-count">4 skills</span></span>
+              <span class="branch-chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="branch-skills" id="skills-programming">
+              <button class="skill-node" type="button" data-skill="Python"
+                data-detail="Used in programming projects and data analysis, including work with Pandas and NumPy."><i class="skill-logo devicon-python-plain" aria-hidden="true"></i>Python</button>
+              <button class="skill-node" type="button" data-skill="Java"
+                data-detail="Applied object-oriented programming concepts in class and project work."><i class="skill-logo devicon-java-plain" aria-hidden="true"></i>Java</button>
+              <button class="skill-node" type="button" data-skill="C#"
+                data-detail="A language explored through foundational programming and robotics lessons."><i class="skill-logo devicon-csharp-plain" aria-hidden="true"></i>C#</button>
+              <button class="skill-node" type="button" data-skill="Object-oriented programming"
+                data-detail="Practiced through school projects and application development."><span class="skill-logo" aria-hidden="true">{ }</span>Object-oriented programming</button>
+            </div>
+          </section>
+
+          <section class="skill-branch" aria-labelledby="branch-data-title">
+            <button class="branch-toggle" id="branch-data-title" type="button" aria-expanded="true"
+              aria-controls="skills-data">
+              <span><span class="branch-title">Data &amp; Analytics</span><span class="branch-count">5 skills</span></span>
+              <span class="branch-chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="branch-skills" id="skills-data">
+              <button class="skill-node" type="button" data-skill="Power BI"
+                data-detail="Creating interactive dashboards to explore and communicate data insights."><span class="skill-logo" aria-hidden="true">BI</span>Power BI</button>
+              <button class="skill-node" type="button" data-skill="Power Query"
+                data-detail="Transforming and preparing datasets for analysis."><span class="skill-logo" aria-hidden="true">PQ</span>Power Query</button>
+              <button class="skill-node" type="button" data-skill="Pandas"
+                data-detail="Working with Python data libraries to transform and analyze datasets."><i class="skill-logo devicon-pandas-plain" aria-hidden="true"></i>Pandas</button>
+              <button class="skill-node" type="button" data-skill="NumPy"
+                data-detail="Using Python tools for numerical work in data analysis."><i class="skill-logo devicon-numpy-plain" aria-hidden="true"></i>NumPy</button>
+              <button class="skill-node" type="button" data-skill="Matplotlib"
+                data-detail="Visualizing data using Python."><i class="skill-logo devicon-matplotlib-plain" aria-hidden="true"></i>Matplotlib</button>
+            </div>
+          </section>
+
+          <section class="skill-branch" aria-labelledby="branch-foundations-title">
+            <button class="branch-toggle" id="branch-foundations-title" type="button" aria-expanded="true"
+              aria-controls="skills-foundations">
+              <span><span class="branch-title">Foundations &amp; Tools</span><span class="branch-count">3 skills</span></span>
+              <span class="branch-chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="branch-skills" id="skills-foundations">
+              
+              <button class="skill-node" type="button" data-skill="Scratch"
+                data-detail="An early introduction to programming logic and event-driven development."><span class="skill-logo" aria-hidden="true">S</span>Scratch</button>
+              <button class="skill-node" type="button" data-skill="Micro:bit &amp; mBot"
+                data-detail="Explored programming and problem-solving through hands-on robotics projects."><span class="skill-logo" aria-hidden="true">mB</span>Micro:bit &amp; mBot</button>
+              <button class="skill-node" type="button" data-skill="Networking"
+                data-detail="Built a foundation in networking fundamentals during my studies."><span class="skill-logo" aria-hidden="true">NET</span>Networking</button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="skill-detail skill-filter-status" aria-live="polite" aria-atomic="true">
+          <div>
+            <h2 id="project-results-count">
+                <span class="text-white-50 me-2">[See Yong Hong]'s</span>
+                Projects
+            </h2>
+            <p id="project-results-status">Select one or more skills to show projects that use any selected skill.</p>
+          </div>
+          <button class="clear-skill-filters" id="clear-skill-filters" type="button" hidden>Clear filters</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="projects-section" id="projects-section" aria-labelledby="projects-heading">
+      <div class="projects-heading">
+        <div>
+          <h2 id="projects-heading"> My Projects in practice</h2>
+          <p>Choose skills above to filter my projects using any selected skill.</p>
+        </div>
+      </div>
+
+      <div class="project-grid" id="project-grid" aria-live="polite"></div>
+      <p class="projects-empty" id="projects-empty" role="status" hidden>No projects match any selected skill. Try removing a skill tag.</p>
+    </section>
+
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+      <div class="project-dialog-header">
+        <button class="project-dialog-close" id="project-dialog-close" type="button" aria-label="Close project details">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <article class="project-dialog-content">
+        <p class="project-dialog-category" id="project-dialog-category"></p>
+        <h2 class="project-dialog-title" id="project-dialog-title"></h2>
+        <p class="project-dialog-summary" id="project-dialog-summary"></p>
+        <div id="project-dialog-cover"></div>
+        <p class="project-dialog-caption" id="project-dialog-caption"></p>
+        <div class="project-dialog-details">
+          <section>
+            <h3>Project overview</h3>
+            <p id="project-dialog-overview"></p>
+            <div id="project-dialog-approach-section">
+              <h3 class="mt-4">What I explored</h3>
+              <p id="project-dialog-approach"></p>
+            </div>
+          </section>
+          <aside class="project-dialog-skills">
+            <h3>Skills in this project</h3>
+            <div class="project-dialog-tags" id="project-dialog-skills"></div>
+          </aside>
+        </div>
+      </article>
+    </dialog>
+  </main>
+  <footer class="site-footer">
+    <p>&copy; 2026 See Yong Hong</p>
+    <nav class="site-footer-social" aria-label="Social and contact links">
+      <a href="https://github.com/sertzzxc" target="_blank" rel="noopener noreferrer"
+        aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.71.5.1.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .08 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.86.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.13-4.56-5.04 0-1.11.39-2.02 1.03-2.74-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.4 9.4 0 0 1 12 6.87c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.74 0 3.92-2.34 4.78-4.57 5.03.36.32.68.94.68 1.9 0 1.38-.01 2.49-.01 2.83 0 .27.18.59.69.49A10.23 10.23 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/>
+        </svg>
+      </a>
+      <a href="https://www.linkedin.com/in/seeyonghong/" target="_blank" rel="noopener noreferrer"
+        aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.89 1.63-1.85 3.37-1.85 3.61 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0Z"/>
+        </svg>
+      </a>
+      <a href="mailto:seeyh06@gmail.com" aria-label="Email" title="Email">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 3.2-8 5-8-5V6l8 5 8-5v1.2Z"/>
+        </svg>
+      </a>
+      <a href="tel:+6582017958" aria-label="Call" title="Phone">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6.62 10.79a15.53 15.53 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/>
+        </svg>
+      </a>
+    </nav>
+    <a class="footer-back-to-top" href="./index.html#main">Back to top ↑</a>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./skills-tree.js"></script>
+  <script src="./project-details.js"></script>
+  <script src="./footer.js"></script>
+</body>
+</html>
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const projectGrid = document.getElementById("project-grid");
+  const dialog = document.getElementById("project-dialog");
+  const closeButton = document.getElementById("project-dialog-close");
+  const coverContainer = document.getElementById("project-dialog-cover");
+  const caption = document.getElementById("project-dialog-caption");
+  const approachSection = document.getElementById("project-dialog-approach-section");
+  const skillsContainer = document.getElementById("project-dialog-skills");
+
+  function createImage(project, className) {
+    if (!project.image) {
+      const placeholder = document.createElement("div");
+      placeholder.className = className === "project-image"
+        ? "project-image-placeholder"
+        : "project-dialog-image-placeholder";
+      placeholder.textContent = "Add a project image";
+      placeholder.setAttribute("role", "img");
+      placeholder.setAttribute("aria-label", `Image placeholder for ${project.title}`);
+      return placeholder;
+    }
+
+    const image = document.createElement("img");
+    image.className = className;
+    image.src = project.image;
+    image.alt = project.imageAlt || `${project.title} project`;
+    return image;
+  }
+
+  function createProjectCard(project) {
+    const card = document.createElement("button");
+    card.className = "project-card";
+    card.type = "button";
+    card.dataset.project = project.id;
+    card.dataset.skills = project.skills.join("|");
+    card.setAttribute("aria-haspopup", "dialog");
+    card.setAttribute("aria-label", `Open details for ${project.title}`);
+    card.append(createImage(project, "project-image"));
+
+    const body = document.createElement("div");
+    body.className = "project-card-body";
+
+    const title = document.createElement("h3");
+    title.textContent = project.title;
+    body.append(title);
+
+    const summary = document.createElement("p");
+    summary.textContent = project.summary;
+    body.append(summary);
+
+    const tags = document.createElement("div");
+    tags.className = "project-tags";
+    tags.setAttribute("aria-label", "Skills used");
+    project.skills.forEach((skill) => {
+      const tag = document.createElement("span");
+      tag.className = "project-tag";
+      tag.textContent = skill;
+      tags.append(tag);
+    });
+
+    body.append(tags);
+    card.append(body);
+    card.addEventListener("click", () => openProjectDialog(project));
+    return card;
+  }
+
+  function openProjectDialog(project) {
+    document.getElementById("project-dialog-category").textContent = project.category || "";
+    document.getElementById("project-dialog-title").textContent = project.title;
+    document.getElementById("project-dialog-summary").textContent = project.summary;
+    document.getElementById("project-dialog-overview").textContent = project.overview || "";
+    document.getElementById("project-dialog-approach").textContent = project.approach || "";
+    approachSection.hidden = !project.approach;
+
+    coverContainer.replaceChildren(createImage(project, "project-dialog-image"));
+    caption.textContent = project.caption || "";
+    caption.hidden = !project.image || !project.caption;
+
+    skillsContainer.replaceChildren();
+    project.skills.forEach((skill) => {
+      const tag = document.createElement("span");
+      tag.className = "project-dialog-tag";
+      tag.textContent = skill;
+      skillsContainer.append(tag);
+    });
+
+    dialog.showModal();
+    closeButton.focus();
+  }
+
+  async function loadProjects() {
+    const response = await fetch("./projects.json");
+    if (!response.ok) {
+      throw new Error(`Could not load projects.json (HTTP ${response.status}).`);
+    }
+
+    const projects = await response.json();
+    if (!Array.isArray(projects)) {
+      throw new Error("projects.json must contain an array of projects.");
+    }
+
+    projects.forEach((project, index) => {
+      if (!project.id || !project.title || !project.summary || !Array.isArray(project.skills)) {
+        throw new Error(`Project at index ${index} is missing a required field.`);
+      }
+      projectGrid.append(createProjectCard(project));
+    });
+
+    document.dispatchEvent(new Event("projects:loaded"));
+  }
+
+  closeButton.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+
+  loadProjects().catch((error) => {
+    console.error("Unable to load portfolio projects.", error);
+    const message = document.createElement("p");
+    message.className = "projects-empty";
+    message.setAttribute("role", "alert");
+    message.textContent = "Projects couldn’t be loaded. Please refresh the page and try again.";
+    projectGrid.replaceChildren(message);
+  });
+});
+
+
+[
+  {
+    "id": "full-stack",
+    "category": "Web development",
+    "title": "Full-stack Web Projects",
+    "summary": "Multi-page websites and full-stack applications combining interface and database work.",
+    "overview": "A collection of web projects built to bring together front-end interfaces and database-backed features.",
+    "approach": "Explored responsive page layouts, interactive behavior, database management, and UI/UX design across project work.",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Responsive design",
+      "MySQL",
+      "Prisma",
+      "UI/UX design"
+    ]
+  },
+  {
+    "id": "hdb-analysis",
+    "category": "Data analysis · Python",
+    "title": "HDB Household Composition and Distribution",
+    "summary": "An exploration of household composition using a public gov.sg dataset and a Jupyter Notebook.",
+    "overview": "I used this analysis to become more familiar with Python data tools, including NumPy and Matplotlib.",
+    "approach": "The notebook includes a box plot comparing household-size percentages across ethnic groups. The visualization was created with Pandas and Matplotlib.",
+    "image": "./img/Projects/HDB.png",
+    "imageAlt": "Jupyter Notebook screenshot showing a box plot of household-size percentages by ethnic group",
+    "caption": "A box plot from the household composition analysis.",
+    "skills": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Matplotlib"
+    ]
+  }
+]
