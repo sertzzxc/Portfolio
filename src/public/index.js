@@ -37,7 +37,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  typeLoop(); // start loop
+  if (typedEl) {
+    typeLoop();
+  }
 
   const reflectionToggles = document.querySelectorAll("#skills .timeline-prompt-button");
   const reflectionsToggle = document.getElementById("timeline-reflections-toggle");
