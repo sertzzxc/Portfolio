@@ -142,5 +142,34 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    const root = document.documentElement;
+    const scrollProgressBar = document.getElementById("scroll-progress");
+
+    function updateAmbientBackground() {
+        const maxScroll = root.scrollHeight - window.innerHeight;
+        const progress = maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) : 0;
+
+        root.style.setProperty("--scroll-progress", progress);
+        scrollProgressBar.setAttribute("aria-valuenow", Math.round(progress * 100).toString());
+    }
+
+    updateAmbientBackground();
+
+    window.addEventListener("resize", () => {
+        updateAmbientBackground();
+    });
+
+    window.addEventListener("scroll", function () {
+        const navbar = document.getElementById("navbar");
+        if (window.scrollY > 70) { // start shrinking after 50px scroll
+            navbar.classList.add("navbar-small");
+        } else {
+            navbar.classList.remove("navbar-small");
+        }
+
+        updateAmbientBackground();
+    }, { passive: true });
+
+
 
 });

@@ -202,6 +202,57 @@
   box-shadow: 0 8px 20px rgba(0,0,0,0.4);
 }
 
+.cca-card--volunteering {
+  background: #f8f5ef;
+  border: 2px dashed rgba(217, 122, 28, 0.55);
+  cursor: default;
+}
+
+.cca-card--volunteering img {
+  filter: saturate(0.65);
+  opacity: 0.82;
+}
+
+.cca-card--volunteering .progress-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 2px 0 8px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #d97a1c;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cca-card--volunteering .progress-status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff3d6;
+  box-shadow: 0 0 0 3px rgba(255, 243, 214, 0.28);
+}
+
+.cca-card--volunteering .progress-track {
+  width: 100%;
+  height: 7px;
+  margin: 10px 0 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ded8cf;
+}
+
+.cca-card--volunteering .progress-fill {
+  width: 35%;
+  height: 100%;
+  border-radius: inherit;
+  background: #d97a1c;
+}
+
 .pin {
   touch-action: none;
   user-select: none;
@@ -382,6 +433,10 @@
     .reset-pins-btn {
         width: 100%;
     }
+
+    .scroll-progress-fill {
+        transition: none;
+      }
 }
 .pinboard-header {
     background: #f3f1ee; /* subtle background matching your section */
@@ -402,12 +457,39 @@
     font-weight: 500;
 }
 
+.scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 2000;
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .scroll-progress-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform: scaleX(var(--scroll-progress, 0));
+      transform-origin: left center;
+      background: linear-gradient(90deg, #6f9bad, #a7d8f0);
+      box-shadow: 0 0 8px rgba(167, 216, 240, 0.35);
+      transition: transform 0.1s linear;
+    }
+
 
 </style>
 <link href="./theme.css" rel="stylesheet">
 <script src="./theme.js"></script>
 
 <body class="index-page">
+  <div class="scroll-ambient" aria-hidden="true"></div>
+  <div id="scroll-progress" class="scroll-progress" role="progressbar" aria-label="Page scroll progress"
+    aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="scroll-progress-fill"></span>
+  </div>
   <nav id="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top py-1">
     <div class="container-fluid">
       <!-- Brand -->
@@ -453,7 +535,7 @@
     </div>
   </nav>
   
-  <section class="cca-section fade-section">
+  <section class="cca-section fade-section" id="main">
     <div class="cca-container">
 
         <!-- LEFT PANEL -->
@@ -532,12 +614,16 @@
             <p>My international representation experience.</p>
         </a>
 
-        <a class="cca-card cca-card--volunteering fade-card delay-4" href="#volunteering-details">
+        <article class="cca-card cca-card--volunteering fade-card delay-4" aria-label="Volunteering experience, work in progress">
             <div class="pin" aria-hidden="true"></div>
             <img src="./img/volunteer.png" alt="Volunteering">
             <h5><strong>VOLUNTEERING</strong></h5>
-            <p>Showcasing my times spent volunteering.</p>
-        </a>
+            <span class="progress-status">Work in progress</span>
+            <p>Currently gathering and organising my volunteering experiences.</p>
+            <div class="progress-track" role="progressbar" aria-label="Volunteering section progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35">
+                <div class="progress-fill"></div>
+            </div>
+        </article>
 
         </div>
         </div>
@@ -676,6 +762,9 @@
           <strong>represent my country and contribute to the growth of the sport</strong>, inspiring others to
           pursue their passions and embrace the values of <strong>sportsmanship and dedication</strong>.
         </p>
+        <p>
+          <strong>Moving Forward</strong>, I hope to bring back some of the cultural and strategic insights I've gained from internation competitions back to my team, helping us to <strong>elevate our performance and foster a more inclusive and competitive environment</strong> for future players.
+        </p>
       </aside>
 
     </div>
@@ -718,6 +807,10 @@
     </div>
   </section>
 
+  
+
+
+
   <footer class="site-footer">
     <p>&copy; 2026 See Yong Hong</p>
     <nav class="site-footer-social" aria-label="Social and contact links">
@@ -744,7 +837,7 @@
         </svg>
       </a>
     </nav>
-    <a class="footer-back-to-top" href="./index.html#main">Back to top ↑</a>
+    <a class="footer-back-to-top" href="./sports.html#main">Back to top ↑</a>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
